@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { collections } from './photos';
 import './styles.css';
@@ -40,6 +40,10 @@ function App() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
+
+  const filtersRef = useRef(null);
+
+  
   const filters = ['All', ...collections.map(c => c.name)];
   const visible = useMemo(
     () => active === 'All'
@@ -152,34 +156,95 @@ function App() {
           </div>
         </section>
 
-        <section id="about" className="about section dark-section">
-          <div className="about-number">01</div>
-          <div className="about-copy">
-            <p className="eyebrow orange">ABOUT ME</p>
-            <h2>SPORT TELLS<br/><span>STORIES</span></h2>
-            <p className="lead">
-              <b>TIME WILL TELL</b>
-            </p>
-            <p>
-              I'm Albert Amoako, an 18 year old London-based sports photographer focused on capturing the energy, emotion, and intensity behind every moment.
-              From a man behind the lens, I create pictures that turns beautiful moments into lasting memories.
-            </p>
-            <button className="text-link" onClick={() => scrollTo('contact')}>LET'S WORK TOGETHER <Arrow /></button>
-          </div>
-          <div className="about-image">
-            <img src="/images/about-me.jpg" alt="about-me" />
-          </div>
-        </section>
+        
+<section id="about" className="about section dark-section">
+  <div className="about-image">
+    <img src="/images/about-me.jpg" alt="Albert Amoako, sports photographer" />
+    <span className="about-image-caption">BEHIND THE LENS — LONDON, UK</span>
+  </div>
+
+  <div className="about-copy">
+
+    <h2>
+      MORE THAN<br />
+      <span>JUST A MOMENT.</span>
+    </h2>
+
+    <p className="lead">
+      <b>TIME WILL TELL.</b>
+    </p>
+
+    <p>
+      I'm Albert Amoako, an 18-year-old London-based sports photographer
+      focused on capturing the energy, emotion, and intensity behind
+      every moment.
+    </p>
+
+    <p>
+      From behind the lens, I aim to turn unforgettable sporting moments
+      into lasting memories. Every frame has a story, and I'm here to
+      capture it.
+    </p>
+
+    <button className="text-link" onClick={() => scrollTo('contact')}>
+      LET'S WORK TOGETHER <Arrow />
+    </button>
+  </div>
+</section>
+
+        
 
         <section id="work" className="work section">
           <div className="section-head">
-            <div className="about-number">02</div>
             <div><p className="eyebrow orange"><b>THE MASTERPIECES</b></p><h2>MY WORK</h2></div>
             <p className="section-intro">A collection of stories, campaigns, portraits and moments from the world of sport.</p>
           </div>
-          <div className="filters" role="tablist" aria-label="Portfolio categories">
-            {filters.map(f => <button key={f} className={active === f ? 'active' : ''} onClick={() => setActive(f)}>{f}</button>)}
-          </div>
+          
+<div className="filters-wrap">
+  <button
+    className="filters-prev"
+    type="button"
+    aria-label="Show previous categories"
+    onClick={() => filtersRef.current?.scrollBy({
+      left: -280,
+      behavior: 'smooth'
+    })}
+  >
+    ←
+  </button>
+
+  <div
+    className="filters"
+    role="tablist"
+    aria-label="Portfolio categories"
+    ref={filtersRef}
+  >
+    {filters.map(f => (
+      <button
+        key={f}
+        role="tab"
+        aria-selected={active === f}
+        className={active === f ? 'active' : ''}
+        onClick={() => setActive(f)}
+      >
+        {f}
+      </button>
+    ))}
+  </div>
+
+  <button
+    className="filters-next"
+    type="button"
+    aria-label="Show more categories"
+    onClick={() => filtersRef.current?.scrollBy({
+      left: 280,
+      behavior: 'smooth'
+    })}
+  >
+    →
+  </button>
+</div>
+
           <div className="masonry">
             {visible.map((photo, i) => (
               <button className={`photo-card card-${i % 7}`} key={photo.src} onClick={() => setLightbox(photo)}>
