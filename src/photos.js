@@ -1,9 +1,11 @@
 const order = [
   "baller-league",
   "FA Youth Cup",
+  "non-league-football",
   "WSL",
   "padel",
   "nike-toma",
+  "nike-toma-final",
   "1-1-coaching",
 ];
 
