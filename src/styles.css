@@ -165,8 +165,22 @@ h2 { font-size: clamp(36px, 5vw, 68px); line-height: 1.05; letter-spacing: -.03e
 .filters button:hover { color: var(--text); }
 .filters button.active { color: var(--text); border-color: var(--accent); }
 
-.masonry { column-count: 3; column-gap: 12px; }
-.photo-card { display: block; position: relative; width: 100%; margin: 0 0 12px; padding: 0; break-inside: avoid; background: var(--panel); overflow: hidden; }
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.photo-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  overflow: hidden;
+}
 .photo-card img { width: 100%; height: auto; }
 .photo-meta { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; text-align: left; font-size: 13px; background: linear-gradient(transparent, rgba(0,0,0,.75)); opacity: 0; transition: opacity .2s; }
 @media (hover: hover) { .photo-card:hover .photo-meta { opacity: 1; } }
@@ -235,8 +249,11 @@ footer button:hover { color: var(--text); }
   .about, .contact { grid-template-columns: 1fr; }
   .section-head { display: block; }
   .section-intro { margin-top: 16px; }
-  .masonry { column-count: 2; column-gap: 8px; }
-  .photo-card { margin-bottom: 8px; }
+
+  .masonry {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
   .lightbox { padding: 64px 12px; }
   .close, .lb-prev, .lb-next { width: 40px; height: 40px; }
   .close { top: 12px; right: 12px; }
