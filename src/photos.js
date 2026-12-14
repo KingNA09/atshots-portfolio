@@ -1787,23 +1787,6 @@ const allCollections = [
         "title": "IMG 3118",
         "category": "FA Youth Cup"
       },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
       {
         "src": "/images/FA Youth Cup/6EEA68E5-B96D-4DC2-A0C8-EEC4A39A6DE5.jpg",
         "title": "6EEA68E5-B96D-4DC2-A0C8-EEC4A39A6DE5",
